@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Social Media Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Daily Social Media Report</h2>
+  <form>
+    <!-- State Dropdown -->
+    <label for="state">Select State:</label>
+    <select id="state" onchange="updateDistricts()">
+      <option value="">--Select State--</option>
+      <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+      <option value="Assam">Assam</option>
+      <option value="Bihar">Bihar</option>
+    </select>
+
+    <!-- District Dropdown -->
+    <label for="district">Select District:</label>
+    <select id="district">
+      <option value="">--Select District--</option>
+    </select>
+
+    <!-- Other Fields -->
+    <label>Total Sevadar:</label>
+    <input type="number" name="totalSevadar">
+
+    <label>Present Sevadar:</label>
+    <input type="number" name="presentSevadar">
+
+    <label>Absent Sevadar:</label>
+    <input type="number" name="absentSevadar">
+
+    <label>Present %:</label>
+    <input type="text" name="presentPercent">
+
+    <label>Offline Meeting:</label>
+    <input type="number" name="offlineMeeting">
+
+    <label>Online Meeting:</label>
+    <input type="number" name="onlineMeeting">
+
+    <label>Date:</label>
+    <input type="date" name="date">
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // District Data
+    const districtData = {
+      "Andaman and Nicobar Islands": ["Nicobar", "North Andaman", "South Andaman"],
+      "Assam": ["Jorhat", "Guwahati", "Dibrugarh"],
+      "Bihar": ["Patna", "Gaya", "Bhagalpur"]
+    };
+
+    function updateDistricts() {
+      const state = document.getElementById("state").value;
+      const districtSelect = document.getElementById("district");
+      districtSelect.innerHTML = "<option value=''>--Select District--</option>";
+
+      if (districtData[state]) {
+        districtData[state].forEach(d => {
+          const option = document.createElement("option");
+          option.value = d;
+          option.text = d;
+          districtSelect.appendChild(option);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
